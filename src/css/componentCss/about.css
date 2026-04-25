@@ -1,0 +1,127 @@
+/* aboutComponent.css */
+
+.about-wrapper {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    border-radius: 12px;
+    width: 100%;
+    transition: all 0.3s ease;
+}
+
+.about-header {
+    padding-bottom: 1.25rem;
+    border-bottom: 1px solid var(--border-color);
+    margin-bottom: 1.5rem;
+}
+
+.about-header h2 {
+    font-size: 1.5rem;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+}
+
+/* --- FORM GRID --- */
+.about-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.25rem;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+/* Bio spans both columns */
+.input-group.full-width {
+    grid-column: span 2;
+}
+
+.input-group label {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-muted);
+}
+
+/* Inputs & Selects */
+.input-group input, 
+.input-group textarea, 
+.input-group select {
+    background-color: var(--border-color); /* Recessed "well" look */
+    border: 1px solid transparent;
+    border-radius: 8px;
+    padding: 0.75rem 1rem;
+    color: var(--text-color);
+    font-size: 0.95rem;
+    outline: none;
+    transition: border-color 0.2s, background 0.2s;
+}
+
+.input-group input:focus, 
+.input-group textarea:focus, 
+.input-group select:focus {
+    border-color: var(--text-muted);
+    background-color: var(--bg-color);
+}
+
+.input-group textarea {
+    min-height: 100px;
+    resize: vertical;
+    line-height: 1.5;
+}
+
+/* Custom styling for the Select arrow */
+.input-group select {
+    appearance: none;
+    cursor: pointer;
+}
+
+/* --- FOOTER --- */
+.about-footer {
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border-color);
+    display: flex;
+    justify-content: flex-end;
+}
+
+.save-intro-btn {
+    background-color: var(--text-color);
+    color: var(--bg-color);
+    padding: 0.8rem 2rem;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 1rem;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.2s, opacity 0.2s;
+}
+
+.save-intro-btn:hover {
+    opacity: 0.9;
+    transform: translateY(-2px);
+}
+
+.save-intro-btn:active {
+    transform: translateY(0);
+}
+
+/* --- RESPONSIVE --- */
+
+@media (max-width: 768px) {
+    .about-form-grid {
+        grid-template-columns: 1fr; /* Single column on mobile */
+    }
+    
+    .input-group.full-width {
+        grid-column: span 1;
+    }
+
+    .about-header h2 {
+        font-size: 1.25rem;
+    }
+}

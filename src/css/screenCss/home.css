@@ -1,0 +1,148 @@
+/* home.css */
+
+.home-page-container {
+    margin-top: -7rem;
+    width: 100%;
+    min-height: 100vh;
+    background-color: var(--bg-color);
+    /* Space for your fixed header */
+    padding-top: var(--header-height, 70px); 
+    display: flex;
+    justify-content: center;
+    transition: background 0.3s ease;
+}
+
+.feed-wrapper {
+    width: 100%;
+    /* Standard social media width for readability (approx 10% narrower than standard) */
+    max-width: 580px; 
+    padding: 2rem 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem; /* Large gap between CreatePost and Feed for breathing room */
+}
+
+/* --- FEED SCROLL LOGIC --- */
+.post-scroll-area {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem; /* Consistent spacing between individual PostCards */
+    width: 100%;
+    animation: fadeInSlide 0.5s ease-out;
+}
+
+/* --- EMPTY & LOADING STATES --- */
+.loading-state, .empty-state {
+    padding: 5rem 2rem;
+    text-align: center;
+    background: var(--border-color);
+    border-radius: 28px; /* MoonMedia Squircle theme */
+    border: 1px dashed var(--text-muted);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+}
+
+.loading-state h2, .empty-state h2 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    letter-spacing: -0.5px;
+}
+
+/* Sub-animation for loading */
+.loading-state h2::after {
+    content: '...';
+    animation: dots 1.5s steps(5, end) infinite;
+}
+
+/* --- ANIMATIONS --- */
+@keyframes fadeInSlide {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes dots {
+    0%, 20% { content: '.'; }
+    40% { content: '..'; }
+    60%, 100% { content: '...'; }
+}
+
+/* --- RESPONSIVE / PHONE VIEW --- */
+
+/* Tablet & Smaller Laptops */
+@media (max-width: 850px) {
+    .feed-wrapper {
+        max-width: 520px;
+        padding: 1.5rem 1rem;
+        gap: 1.5rem;
+    }
+}
+
+/* Mobile Devices (Noida/Ghaziabad users) */
+@media (max-width: 550px) {
+    .home-page-container {
+        /* Slightly tighter padding for mobile status bars */
+        margin-top: 1rem;
+        padding-top: calc(var(--header-height, 70px) - 10px);
+    }
+
+    .feed-wrapper {
+        max-width: 100%;
+        padding: 0; /* Remove side padding for "Full Bleed" mobile cards */
+        gap: 0.5rem; /* Tighter gap on phones */
+    }
+
+    .post-scroll-area {
+        gap: 0.5rem;
+    }
+
+    /* Keep some breathing room for text-only states */
+    .loading-state, .empty-state {
+        margin: 1rem;
+        border-radius: 20px;
+    }
+
+    /* CreatePost might need internal padding on mobile 
+       if it doesn't have its own */
+    .feed-wrapper > *:first-child {
+        margin-bottom: 0.5rem;
+    }
+}
+
+/* home.css */
+.home-page-container {
+    width: 100%;
+    min-height: 100vh;
+    background-color: var(--bg-color);
+    padding-top: var(--header-height, 70px);
+    display: flex;
+    justify-content: center;
+}
+
+.feed-wrapper {
+    width: 100%;
+    max-width: 580px; /* Perfect for MacBook Air M4 */
+    padding: 2rem 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+/* --- MOBILE RESPONSIVE OVERRIDE --- */
+@media (max-width: 600px) {
+    .home-page-container {
+        padding-top: calc(var(--header-height, 70px) - 10px);
+    }
+
+    .feed-wrapper {
+        max-width: 100%;
+        padding: 0; /* Remove side padding for full-width cards */
+        gap: 0.5rem; /* Tighter spacing for a mobile feel */
+    }
+
+    .post-scroll-area {
+        gap: 0.5rem;
+    }
+}

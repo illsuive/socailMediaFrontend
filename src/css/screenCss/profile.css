@@ -1,0 +1,128 @@
+/* profile.css */
+
+.moon-profile-root {
+    width: 100%;
+    min-height: 100vh;
+    background-color: var(--bg-color);
+    transition: background 0.3s ease;
+}
+
+/* --- 1. HEADER & STICKY NAV --- */
+.moon-profile-header {
+    background-color: var(--bg-color);
+    width: 100%;
+    /* Ensures the bottom border doesn't double up with the nav */
+    border-bottom: 1px solid var(--border-color);
+}
+
+.nav-container-centered {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: center; /* Centers the Timeline, About, etc. */
+    gap: 3.5rem;
+}
+
+.moon-profile-nav {
+    width: 100%;
+    background-color: var(--bg-color);
+    padding: 0 2rem;
+    margin-top: 1.5rem; /* Space between the name/stats and the tabs */
+    position: sticky;
+    top: var(--header-height); /* Sticks below the main app Header */
+    z-index: 100;
+}
+
+.nav-item, .nav-item-active {
+    background: none;
+    border: none;
+    padding: 1.25rem 0.5rem;
+    color: var(--text-muted);
+    font-weight: 700;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+.nav-item:hover {
+    color: var(--text-color);
+}
+
+.nav-item-active {
+    color: var(--text-color);
+}
+
+/* The Animated Underline */
+.nav-item-active::after {
+    content: '';
+    position: absolute;
+    bottom: -1px; /* Sits exactly on the header's bottom border */
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: var(--text-color);
+    border-radius: 10px 10px 0 0;
+    box-shadow: 0 -2px 10px rgba(255, 255, 255, 0.1);
+}
+
+/* --- 2. MAIN VIEWPORT --- */
+.moon-profile-content {
+    width: 100%;
+    padding: 2.5rem 1rem;
+    display: flex;
+    justify-content: center;
+    animation: fadeIn 0.4s ease-out;
+}
+
+.centered-viewport {
+    width: 100%;
+    /* THE 10% NARROWER FEED: Moving from 580px to ~520px */
+    max-width: 530px; 
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+/* --- 3. ANIMATIONS & REFINEMENTS --- */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Mobile Adjustments */
+@media (max-width: 850px) {
+    .nav-container-centered {
+        gap: 1.5rem;
+        justify-content: space-around;
+    }
+
+    .nav-item span, .nav-item-active span {
+        display: none; /* Hide labels on mobile, keep icons */
+    }
+
+    .nav-item, .nav-item-active {
+        padding: 1rem;
+    }
+
+    .moon-profile-content {
+        padding: 1.5rem 0; /* Full width for mobile cards */
+    }
+
+    .centered-viewport {
+        max-width: 100%;
+    }
+}
+
+/* Tablet specific - keep some text */
+@media (min-width: 600px) and (max-width: 1024px) {
+    .nav-container-centered {
+        gap: 2rem;
+    }
+}
+

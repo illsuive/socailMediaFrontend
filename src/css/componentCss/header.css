@@ -1,0 +1,198 @@
+/* header.css */
+
+:root {
+  --header-height: 70px;
+}
+
+.main-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: var(--header-height);
+  background-color: var(--header-bg);
+  backdrop-filter: blur(14px); /* Premium frosted glass */
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border-color);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  transition: background 0.3s ease, border 0.3s ease;
+}
+
+.header-inner {
+  max-width: 1400px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* --- LOGO SECTION --- */
+.logo-link {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  text-decoration: none;
+  color: var(--text-color);
+  flex-shrink: 0;
+}
+
+.logo-text {
+  font-size: 1.4rem;
+  font-weight: 900;
+  letter-spacing: -1.5px;
+  text-transform: lowercase; /* Modern aesthetic */
+}
+
+/* --- SEARCH (THE ORBIT SEARCH) --- */
+.search-wrapper {
+  flex: 1;
+  max-width: 420px;
+  margin: 0 1.5rem;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.search-input-container {
+  display: flex;
+  align-items: center;
+  background-color: var(--border-color);
+  padding: 0.6rem 1.2rem;
+  border-radius: 50px;
+  border: 1px solid transparent;
+}
+
+.search-input-container:focus-within {
+  background-color: var(--bg-color);
+  border-color: var(--text-muted);
+}
+
+.search-input {
+  width: 100%;
+  background: transparent;
+  border: none;
+  padding-left: 0.75rem;
+  color: var(--text-color);
+  font-size: 0.95rem;
+  outline: none;
+}
+
+/* --- ACTION BUTTONS (GHOST BUTTONS) --- */
+.actions-group {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.theme-toggle, .notif-btn, .mobile-search-trigger, .mobile-menu-trigger {
+  background: var(--border-color);
+  color: var(--text-color);
+  border: none;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.2s, background 0.2s;
+}
+
+.theme-toggle:hover, .notif-btn:hover {
+  background: var(--text-muted);
+  color: var(--bg-color);
+  transform: scale(1.05);
+}
+
+.notif-btn { position: relative; }
+.notif-badge {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 8px;
+  height: 8px;
+  background: #f02849;
+  border-radius: 50%;
+  border: 2px solid var(--header-bg);
+}
+
+/* --- PROFILE & AVATAR --- */
+.avatar-img {
+  width: 40px;
+  height: 40px;
+  border-radius: 14px; /* Squircle Identity */
+  object-fit: cover;
+  border: 1px solid var(--border-color);
+}
+
+/* --- DROPDOWN (ORBIT CONTROL) --- */
+.dropdown-menu {
+  position: absolute;
+  top: 60px;
+  right: 0;
+  width: 260px;
+  background: var(--bg-color);
+  border: 1px solid var(--border-color);
+  border-radius: 20px;
+  padding: 0.6rem;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+  animation: slideInPop 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.dropdown-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 0.8rem 1rem;
+  background: transparent;
+  border: none;
+  color: var(--text-color);
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.dropdown-item:hover { background: var(--border-color); }
+.dropdown-item.danger { color: #f02849; }
+
+/* --- MOBILE SPECIFICS --- */
+.mobile-search-trigger, .mobile-menu-trigger, .close-search-btn { display: none; }
+
+@media (max-width: 1024px) {
+  .desktop-nav { display: none; }
+  .mobile-menu-trigger { display: flex; }
+}
+
+@media (max-width: 768px) {
+  .logo-text { display: none; }
+  .search-wrapper { display: none; }
+
+  /* Full-width search overlay for mobile */
+  .search-wrapper.mobile-active {
+    display: flex;
+    position: absolute;
+    left: 0; top: 0; width: 100%; height: 100%;
+    background: var(--bg-color);
+    padding: 0 1rem;
+    z-index: 1001;
+    align-items: center;
+  }
+
+  .mobile-search-trigger { display: flex; }
+  .close-search-btn { display: flex; background: none; border: none; color: var(--text-color); margin-left: 0.5rem; }
+
+  /* Mobile Dropdown Fix */
+  .dropdown-menu {
+    width: calc(100vw - 2rem);
+    right: -0.5rem;
+  }
+}
+
+@keyframes slideInPop {
+  from { opacity: 0; transform: translateY(10px) scale(0.95); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}

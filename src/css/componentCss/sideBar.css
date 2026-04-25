@@ -1,0 +1,131 @@
+/* sideBar.css */
+
+:root {
+    --sidebar-width: 280px;
+    --sidebar-collapsed-width: 80px;
+}
+
+.sidebar-container {
+    position: fixed;
+    top: var(--header-height, 64px);
+    left: 0;
+    width: var(--sidebar-width);
+    height: calc(100vh - var(--header-height, 64px));
+    background-color: var(--bg-color);
+    border-right: 1px solid var(--border-color);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 900;
+}
+
+.sidebar-wrapper {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 1.5rem 1rem;
+}
+
+.sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    flex: 1;
+}
+
+/* Base Link Styling */
+.sidebar-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.8rem 1rem;
+    text-decoration: none;
+    color: var(--text-muted);
+    border-radius: 8px;
+    transition: all 0.2s ease;
+}
+
+.link-content {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.link-label {
+    font-size: 0.95rem;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.arrow-icon {
+    opacity: 0;
+    transform: translateX(-10px);
+    transition: all 0.2s ease;
+}
+
+/* Hover & Active States */
+.sidebar-link:hover {
+    background-color: var(--border-color);
+    color: var(--text-color);
+}
+
+.sidebar-link:hover .arrow-icon {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.sidebar-link.active {
+    background-color: var(--text-color);
+    color: var(--bg-color);
+}
+
+.sidebar-link.active .arrow-icon {
+    color: var(--bg-color);
+}
+
+/* Sidebar Footer */
+.sidebar-footer {
+    padding-top: 1rem;
+    border-top: 1px solid var(--border-color);
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    text-align: center;
+}
+
+/* --- RESPONSIVE BREAKPOINTS --- */
+
+/* 1. Tablet View (Slim Sidebar) */
+@media (max-width: 1128px) {
+    .sidebar-container {
+        width: var(--sidebar-collapsed-width);
+    }
+
+    .link-label, .arrow-icon, .sidebar-footer {
+        display: none;
+    }
+
+    .sidebar-wrapper {
+        padding: 1.5rem 0.5rem;
+    }
+
+    .link-content {
+        justify-content: center;
+        width: 100%;
+        gap: 0;
+    }
+
+    .sidebar-link {
+        padding: 1rem;
+        justify-content: center;
+    }
+}
+
+/* 2. Phone View (Hide completely because of Bottom Nav) */
+@media (max-width: 768px) {
+    .sidebar-container {
+        transform: translateX(-100%); /* Completely off-screen */
+    }
+    
+    /* If you want to use a main container margin adjustment */
+    main {
+        margin-left: 0 !important;
+    }
+}

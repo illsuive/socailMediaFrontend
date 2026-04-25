@@ -1,0 +1,143 @@
+/* App.css */
+
+:root {
+  /* Theme Variables */
+  --bg-color: #0f0f0f;
+  --header-bg: rgba(15, 15, 15, 0.85);
+  --text-color: #ffffff;
+  --text-muted: #a0a0a0;
+  --border-color: #262626;
+  
+  /* Layout Constants */
+  --header-height: 64px;
+  --sidebar-left-width: 280px;
+  --sidebar-right-width: 420px;
+  --feed-max-width: 520px; /* Reduced by ~10% for a tighter look */
+}
+
+.light-theme {
+  --bg-color: #ffffff;
+  --header-bg: rgba(255, 255, 255, 0.85);
+  --text-color: #000000;
+  --text-muted: #65676b;
+  --border-color: #dbdbdb;
+}
+
+/* Global Reset */
+.app-container {
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  min-height: 100vh;
+  transition: background 0.3s ease;
+}
+
+/* Layout Wrapper */
+.layout-wrapper {
+  display: flex;
+  width: 100%;
+}
+
+.has-header {
+  padding-top: var(--header-height);
+}
+
+/* --- SIDEBARS --- */
+.sidebar-left, 
+.sidebar-right {
+  position: fixed;
+  top: var(--header-height);
+  height: calc(100vh - var(--header-height));
+  background: var(--bg-color);
+  overflow-y: auto;
+  z-index: 900;
+  transition: transform 0.3s ease;
+}
+
+.sidebar-left {
+  left: 0;
+  width: var(--sidebar-left-width);
+  border-right: 1px solid var(--border-color);
+}
+
+.sidebar-right {
+  right: 0;
+  /* margin-top: 10rem; */
+  width: var(--sidebar-right-width);
+  border-left: 1px solid var(--border-color);
+}
+
+/* --- MAIN CONTENT AREA --- */
+.main-content {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  min-height: calc(100vh - var(--header-height));
+}
+
+/* Shift main area to avoid overlap with fixed sidebars */
+.main-content.with-sidebars {
+  margin-left: var(--sidebar-left-width);
+  margin-right: var(--sidebar-right-width);
+}
+
+.main-content.full-width {
+  margin: 0;
+}
+
+/* --- THE FEED (The 10% smaller container) --- */
+.feed-container {
+  width: 100%;
+  max-width: var(--feed-max-width);
+  padding: 1.5rem 1rem 100px 1rem; /* Bottom padding for mobile nav space */
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* Auth Pages (Login/Signup) */
+.auth-container {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+}
+
+/* --- RESPONSIVE BREAKPOINTS --- */
+
+/* Step 1: Hide right sidebar on smaller desktops */
+@media (max-width: 1280px) {
+  .sidebar-right {
+    display: none;
+  }
+  .main-content.with-sidebars {
+    margin-right: 0;
+  }
+}
+
+/* Step 2: Hide left sidebar on tablets */
+@media (max-width: 1024px) {
+  .sidebar-left {
+    display: none;
+  }
+  .main-content.with-sidebars {
+    margin-left: 0;
+  }
+  .feed-container {
+    max-width: 600px; /* Allow a bit more width when sidebars are gone */
+  }
+}
+
+/* Step 3: Mobile specific gaps */
+@media (max-width: 600px) {
+  .feed-container {
+    padding: 0.75rem 0; /* Remove side padding for full-width cards on mobile */
+    gap: 0.75rem;
+  }
+}
+
+/* Utility: Hide scrollbars for sidebars */
+.sidebar-left::-webkit-scrollbar, 
+.sidebar-right::-webkit-scrollbar {
+  display: none;
+}
